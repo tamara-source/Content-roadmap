@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiimento Content System — v4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --purple:        #3C3489;
+      --purple-mid:    #7F77DD;
+      --purple-light:  #EEEDFE;
+      --purple-border: #AFA9EC;
+      --teal:          #085041;
+      --teal-mid:      #1D9E75;
+      --teal-light:    #E1F5EE;
+      --teal-border:   #5DCAA5;
+      --coral:         #712B13;
+      --coral-mid:     #D85A30;
+      --coral-light:   #FAECE7;
+      --coral-border:  #F0997B;
+      --amber:         #633806;
+      --amber-mid:     #BA7517;
+      --amber-light:   #FAEEDA;
+      --amber-border:  #EF9F27;
+      --red:           #791F1F;
+      --red-mid:       #E24B4A;
+      --red-light:     #FCEBEB;
+      --red-border:    #F09595;
+      --gray-text:     #444441;
+      --gray-mid:      #888780;
+      --gray-light:    #F1EFE8;
+      --gray-border:   #B4B2A9;
+
+      --text-primary:   #1A1916;
+      --text-secondary: #4A4845;
+      --text-tertiary:  #888780;
+      --bg-page:        #FAF9F7;
+      --bg-card:        #FFFFFF;
+      --bg-secondary:   #F4F2EE;
+      --border:         #E2DED6;
+
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --purple-light:  #26215C; --purple-border: #534AB7;
+        --teal-light:    #04342C; --teal-border:   #1D9E75;
+        --coral-light:   #4A1B0C; --coral-border:  #D85A30;
+        --amber-light:   #412402; --amber-border:  #BA7517;
+        --red-light:     #501313; --red-border:    #E24B4A;
+        --gray-light:    #2C2C2A; --gray-border:   #5F5E5A;
+        --text-primary:   #F0EDE8; --text-secondary: #B8B3AC; --text-tertiary: #706D67;
+        --bg-page: #131210; --bg-card: #1C1B18; --bg-secondary: #252420;
+        --border: #302E2A;
+        --purple: #CECBF6; --teal: #9FE1CB; --coral: #F5C4B3;
+        --amber: #FAC775; --red: #F7C1C1; --gray-text: #D3D1C7;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--font-body); background: var(--bg-page); color: var(--text-primary); min-height: 100vh; padding: 48px 24px 80px; }
+    .page-wrap { max-width: 900px; margin: 0 auto; }
+
+    .page-header { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .page-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--purple-mid); margin-bottom: 10px; }
+    .page-title { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 400; color: var(--text-primary); line-height: 1.12; margin-bottom: 10px; }
+    .page-title em { font-style: italic; color: var(--purple-mid); }
+    .page-subtitle { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .page-subtitle span { display: inline-block; padding: 0 8px; color: var(--text-tertiary); }
+
+    .section { margin-bottom: 40px; }
+    .section-label { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 12px; }
+    .section-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--text-primary); margin-bottom: 16px; }
+    .divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+    .card-header { font-size: 13.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+    .card-sub { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 840px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 500; border: 1px solid; }
+    .pill-purple { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .pill-teal   { background: var(--teal-light);   color: var(--teal);   border-color: var(--teal-border); }
+    .pill-coral  { background: var(--coral-light);  color: var(--coral);  border-color: var(--coral-border); }
+    .pill-gray   { background: var(--gray-light);   color: var(--gray-text); border-color: var(--gray-border); }
+    .pill-red    { background: var(--red-light);    color: var(--red);    border-color: var(--red-border); }
+    .badge-suggested { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; padding: 3px 10px; border-radius: 20px; background: var(--purple-light); color: var(--purple-mid); border: 1px solid var(--purple-border); font-weight: 500; }
+
+    .aud-header { border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 12px; }
+    .aud-header-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .aud-header-sub { font-size: 12.5px; color: var(--text-secondary); }
+    .aud-purple { background: var(--purple-light); border: 1px solid var(--purple-border); }
+    .aud-purple .aud-header-title { color: var(--purple); }
+    .aud-teal { background: var(--teal-light); border: 1px solid var(--teal-border); }
+    .aud-teal .aud-header-title { color: var(--teal); }
+
+    .workflow-row { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+    .workflow-step { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 13px; min-width: 120px; flex: 1; }
+    .workflow-step-num { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; }
+    .workflow-step-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
+    .workflow-step-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 3px; line-height: 1.4; }
+    .workflow-gate { background: var(--purple-light); border-color: var(--purple-border); }
+    .workflow-gate .workflow-step-num { color: #534AB7; }
+    .workflow-gate .workflow-step-title { color: var(--purple); }
+    .workflow-gate .workflow-step-sub { color: #534AB7; }
+    .workflow-amp { background: var(--amber-light); border-color: var(--amber-border); }
+    .workflow-amp .workflow-step-num { color: #854F0B; }
+    .workflow-amp .workflow-step-title { color: var(--amber); }
+    .workflow-amp .workflow-step-sub { color: #854F0B; }
+    .arrow-lbl { font-size: 13px; color: var(--text-tertiary); align-self: center; padding: 0 2px; flex-shrink: 0; }
+
+    .exception-box { background: var(--amber-light); border: 1px solid var(--amber-border); border-radius: var(--radius-md); padding: 12px 14px; }
+    .exception-title { font-size: 12px; font-weight: 600; color: var(--amber); margin-bottom: 4px; }
+    .exception-sub { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+
+    .month-badge { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+    .badge-amber { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-red   { background: var(--red-light);   color: var(--red);   border: 1px solid var(--red-border); }
+
+    .track-box { border-radius: var(--radius-xl); padding: 20px; border: 1px solid; }
+    .track-evergreen { background: var(--purple-light); border-color: var(--purple-border); }
+    .track-ts { background: var(--red-light); border-color: var(--red-border); }
+    .track-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .track-evergreen .track-title { color: var(--purple); }
+    .track-ts .track-title { color: var(--red); }
+    .track-sub { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+    .dot-purple { background: var(--purple-mid); }
+    .dot-teal   { background: var(--teal-mid); }
+    .dot-amber  { background: var(--amber-mid); }
+    .dot-red    { background: var(--red-mid); }
+    .row-item { display: flex; gap: 9px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 6px; }
+
+    .bucket { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; box-shadow: var(--shadow-sm); }
+    .note-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.65; margin-top: 12px; }
+    .note-box strong { font-weight: 600; color: var(--text-primary); }
+
+    .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .progress-label { font-size: 12px; color: var(--text-secondary); min-width: 175px; }
+    .progress-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 3px; }
+    .progress-val { font-size: 12px; font-weight: 600; color: var(--text-primary); min-width: 34px; text-align: right; }
+
+    .cap-box { background: var(--bg-card); border: 1.5px solid var(--red-mid); border-radius: var(--radius-xl); padding: 20px 24px; box-shadow: var(--shadow-sm); }
+    .cap-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--red-mid); margin-bottom: 6px; }
+    .cap-title { font-family: var(--font-display); font-size: 19px; color: var(--text-primary); margin-bottom: 14px; }
+
+    .metric-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 12px 14px; }
+    .kpi-val { font-family: var(--font-display); font-size: 24px; font-weight: 400; color: var(--text-primary); }
+    .kpi-label { font-size: 12px; color: var(--text-secondary); margin-top: 2px; line-height: 1.4; }
+    .kpi-target { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+
+    .roadmap-row { display: grid; grid-template-columns: 56px 1fr; gap: 10px 16px; align-items: start; }
+    .roadmap-month { font-size: 12px; font-weight: 600; color: var(--text-secondary); padding-top: 6px; }
+
+    .phase-bar { display: flex; gap: 3px; margin: 6px 0 4px; }
+    .phase { flex: 1; height: 5px; border-radius: 3px; }
+    .phase-purple { background: var(--purple-mid); }
+    .phase-red    { background: var(--red-mid); }
+    .phase-teal   { background: var(--teal-mid); }
+    .phase-future { background: var(--border); }
+
+    .conclusion-box { background: var(--bg-card); border: 1.5px solid var(--purple-mid); border-radius: var(--radius-xl); padding: 24px 28px; box-shadow: var(--shadow-md); }
+    .conclusion-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--purple-mid); margin-bottom: 6px; }
+    .conclusion-heading { font-family: var(--font-display); font-size: 22px; color: var(--text-primary); margin-bottom: 18px; }
+    .conclusion-item { display: flex; gap: 14px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+    .conclusion-item:last-child { margin-bottom: 0; }
+    .conclusion-num { font-family: var(--font-display); font-size: 16px; color: var(--purple-mid); min-width: 22px; padding-top: 2px; }
+    .conclusion-item strong { font-weight: 600; color: var(--text-primary); }
+
+    .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .tools-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 840px) { .tools-grid { grid-template-columns: 1fr 1fr; } }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .page-header { animation: fadeUp .5s ease both; }
+    .section { animation: fadeUp .5s ease both; }
+    .section:nth-child(2) { animation-delay: .06s; }
+    .section:nth-child(3) { animation-delay: .12s; }
+    .section:nth-child(4) { animation-delay: .18s; }
+    .section:nth-child(5) { animation-delay: .24s; }
+    .section:nth-child(6) { animation-delay: .30s; }
+    .section:nth-child(7) { animation-delay: .36s; }
+    .section:nth-child(8) { animation-delay: .42s; }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <div class="page-eyebrow">Kiimento · Content System · v4</div>
+    <h1 class="page-title">Content <em>Engine</em> Overview</h1>
+    <p class="page-subtitle">Two audiences<span>·</span>Two May tracks<span>·</span>Posting is the test<span>·</span>Performance-gated ads</p>
+  </header>
+
+  <!-- AUDIENCES -->
+  <div class="section">
+    <div class="section-label">Audiences</div>
+    <div class="grid grid-2">
+      <div>
+        <div class="aud-header aud-purple">
+          <div class="aud-header-title">Audience A — Kiimento Existing</div>
+          <div class="aud-header-sub">Kids cameras · Mom 25–45 · Grandparents 65+</div>
+        </div>
+        <div class="card">
+          <div class="card-header">Goal: Always-on pain point content</div>
+          <div class="card-sub">Shift from event-only spikes to continuous content solving real parenting and gifting moments year-round.</div>
+          <div class="tag-row">
+            <span class="pill pill-purple">IG (short-form)</span>
+            <span class="pill pill-purple">TikTok (long-form)</span>
+            <span class="pill pill-gray">Email 2×/mo</span>
+            <span class="pill pill-gray">SMS 1–2×/mo</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="aud-header aud-teal">
+          <div class="aud-header-title">Audience B — Blind Box Launch</div>
+          <div class="aud-header-sub">Blind box enthusiasts 14–45 · Target: July</div>
+        </div>
+        <div class="card">
+          <div class="card-header">Status: Pre-product — placeholder mode</div>
+          <div class="card-sub">No prototypes yet. May focus is product-level: packaging design, IP partner confirmation (Disney, Marvel, Sanrio, non-IP). Content planning and KPIs deferred until samples exist.</div>
+          <div class="tag-row">
+            <span class="pill pill-gray">TikTok account setup</span>
+            <span class="badge-suggested">✦ Waitlist page (when ready)</span>
+            <span class="badge-suggested">✦ Creator shortlist (placeholder)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- WORKFLOW -->
+  <div class="section">
+    <div class="section-label">Content Workflow</div>
+    <div class="section-title">Create → Post → Gate → Amplify</div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="workflow-row">
+
+        <!-- ① Research — For You Page + Explore Page added -->
+        <div class="workflow-step">
+          <div class="workflow-step-num">① Research</div>
+          <div class="workflow-step-title">Identify pain points</div>
+          <div class="tag-row" style="margin-top:6px;">
+            <span class="pill pill-gray" style="font-size:11px;padding:2px 8px;">Answer the Public</span>
+            <span class="pill pill-gray" style="font-size:11px;padding:2px 8px;">DMs &amp; comments</span>
+            <span class="pill pill-gray" style="font-size:11px;padding:2px 8px;">For You Page</span>
+            <span class="pill pill-gray" style="font-size:11px;padding:2px 8px;">Explore Page</span>
+          </div>
+        </div>
+        <div class="arrow-lbl">→</div>
+
+        <div class="workflow-step">
+          <div class="workflow-step-num">② Create</div>
+          <div class="workflow-step-title">Build content pool</div>
+          <div class="tag-row" style="margin-top:6px;">
+            <span class="pill pill-purple" style="font-size:11px;padding:2px 8px;">In-house</span>
+            <span class="pill pill-coral" style="font-size:11px;padding:2px 8px;">Creators</span>
+            <span class="pill pill-coral" style="font-size:11px;padding:2px 8px;">#gifted</span>
+          </div>
+        </div>
+        <div class="arrow-lbl">→</div>
+
+        <div class="workflow-step">
+          <div class="workflow-step-num">③ Post organically</div>
+          <div class="workflow-step-title">3–5×/week</div>
+          <div class="workflow-step-sub">Posting is the test — not the goal</div>
+        </div>
+        <div class="arrow-lbl">→</div>
+
+        <div class="workflow-step workflow-gate">
+          <div class="workflow-step-num">④ 72-hour gate</div>
+          <div class="workflow-step-title">Performance check</div>
+          <div class="workflow-step-sub">Over 2k views → ads</div>
+        </div>
+        <div class="arrow-lbl">→</div>
+
+        <!-- ⑤ Amplify — TikTok Ads → Google -->
+        <div class="workflow-step workflow-amp">
+          <div class="workflow-step-num">⑤ Amplify</div>
+          <div class="workflow-step-title">Paid ads</div>
+          <div class="workflow-step-sub">Meta · Google</div>
+        </div>
+
+      </div>
+
+      <div class="grid grid-2" style="margin-top:14px;gap:10px;">
+        <div class="exception-box">
+          <div class="exception-title">⚡ Exception 1 — Evergreen warm-up batch (17 pieces)</div>
+          <div class="exception-sub">The 17 evergreen pieces already created go <strong style="font-weight:600;color:var(--text-primary);">straight to Meta ads now</strong> — no organic wait. Purpose: seed the Meta algorithm before the gate system kicks in. One-time exception. All future evergreen follows the 72-hour organic gate.</div>
+        </div>
+        <div class="exception-box">
+          <div class="exception-title">⚡ Exception 2 — Toy Story launch content</div>
+          <div class="exception-sub">Creator content with ad rights goes <strong style="font-weight:600;color:var(--text-primary);">directly to paid at launch</strong> — no organic wait. A product launch window doesn't allow 72 hours. The 80-piece bank is the creative pool, not an organic testing queue.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- MAY TWO TRACKS -->
+  <div class="section">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <div class="section-title" style="margin-bottom:0;">May — Two tracks running in parallel</div>
+      <span class="month-badge badge-amber">Month 1 · Building + posting</span>
+    </div>
+    <div class="grid grid-2" style="margin-bottom:14px;">
+
+      <div class="track-box track-evergreen">
+        <div class="track-title">Track 1 — Evergreen pool</div>
+        <div style="font-size:11.5px;color:var(--text-tertiary);margin-bottom:14px;">Create · post · test · gate · amplify</div>
+        <div style="display:flex;gap:10px;margin-bottom:14px;">
+          <div class="bucket" style="flex:1;">
+            <div style="font-family:var(--font-display);font-size:26px;color:var(--purple-mid);">50–70</div>
+            <div style="font-size:12px;color:var(--text-secondary);">Assets by end of May</div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">~13–18/week</div>
+          </div>
+          <div class="bucket" style="flex:1;">
+            <div style="font-family:var(--font-display);font-size:26px;color:var(--purple-mid);">17</div>
+            <div style="font-size:12px;color:var(--text-secondary);">Already created</div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">→ straight to Meta ads</div>
+          </div>
+        </div>
+        <div class="track-sub">
+          <div class="row-item"><div class="dot dot-purple"></div><div><strong style="font-weight:600;color:var(--text-primary);">Warm-up batch (17 pieces):</strong> skip organic gate, go directly to Meta ads now to seed the algorithm</div></div>
+          <div class="row-item"><div class="dot dot-purple"></div><div><strong style="font-weight:600;color:var(--text-primary);">All future evergreen:</strong> post organically first → 72-hour gate → ads if over 2k views</div></div>
+          <div class="row-item"><div class="dot dot-purple"></div><div>Topics: screen time, outdoor play, gift guides, age-by-age, pain point solutions</div></div>
+          <div class="row-item"><div class="dot dot-purple"></div><div>Created by Candice + marketing. Mix formats: tutorials, reactions, problem/solution, testimonials</div></div>
+          <div class="row-item"><div class="dot dot-purple"></div><div>Mother's Day content lives here — organic only, no paid spend</div></div>
+        </div>
+        <div class="note-box"><strong>Why post organically at all:</strong> the 72-hour gate only works if content goes live. You're posting to generate performance data — not to grow an audience. By the time organic results come in, Meta already has signal from the warm-up batch.</div>
+      </div>
+
+      <div class="track-box track-ts">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <div class="track-title" style="margin-bottom:0;">Track 2 — Toy Story launch</div>
+          <span class="month-badge badge-red">End of May</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-tertiary);margin-bottom:14px;">2 camera models · sprint mode · direct to ads</div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow-sm);">
+          <div style="font-size:12.5px;font-weight:600;color:var(--text-primary);margin-bottom:10px;">Internal target: 80 pieces — known pipeline so far</div>
+          <div class="progress-row">
+            <div class="progress-label">Candice — briefed (ETA TBD)</div>
+            <div class="progress-bar-wrap"><div class="progress-fill" style="width:14%;background:var(--red-mid);"></div></div>
+            <div class="progress-val">11</div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-label">Existing content — audit needed</div>
+            <div class="progress-bar-wrap"><div class="progress-fill" style="width:0%;background:var(--purple-mid);"></div></div>
+            <div class="progress-val">?</div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-label">Incoming before May 8</div>
+            <div class="progress-bar-wrap"><div class="progress-fill" style="width:0%;background:var(--teal-mid);"></div></div>
+            <div class="progress-val">?</div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-label">Net new to create</div>
+            <div class="progress-bar-wrap"><div class="progress-fill" style="width:86%;background:var(--gray-light);border:1px dashed var(--gray-border);"></div></div>
+            <div class="progress-val">gap</div>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-tertiary);margin-top:8px;">Audit existing content + chase May 8 contacts this week to calculate real gap</div>
+        </div>
+        <div class="track-sub">
+          <div class="row-item"><div class="dot dot-red"></div><div><strong style="font-weight:600;color:var(--text-primary);">15–20 external creators</strong> — priority task next week. Source, brief, gift units 2–3 weeks before launch</div></div>
+          <div class="row-item"><div class="dot dot-red"></div><div>#gifted tested this month — results inform whether to scale beyond 20</div></div>
+          <div class="row-item"><div class="dot dot-red"></div><div>Ad rights secured upfront in every creator brief — non-negotiable</div></div>
+          <div class="row-item"><div class="dot dot-red"></div><div>Best creator assets → <strong style="font-weight:600;color:var(--text-primary);">direct to Meta ads at launch</strong></div></div>
+        </div>
+        <div class="note-box"><strong>Real gap unknown until audit.</strong> Candice's 11 pieces + incoming May 8 assets + existing repurposable content could meaningfully reduce net new creation needed. Do the audit before assuming how much original content still needs to be made.</div>
+      </div>
+    </div>
+
+    <div class="cap-box">
+      <div class="cap-eyebrow">Capacity reality check</div>
+      <div class="cap-title">17 pieces = one full day. Here's what that means for May.</div>
+      <div class="grid grid-3" style="gap:10px;margin-bottom:14px;">
+        <div class="metric-card"><div class="kpi-val">~4 days</div><div class="kpi-label">To hit 50–70 evergreen</div><div class="kpi-target">At 17/day pace, creation only</div></div>
+        <div class="metric-card"><div class="kpi-val">~4 days</div><div class="kpi-label">Net new Toy Story (minus 11 + incoming)</div><div class="kpi-target">Gap shrinks once audit is done</div></div>
+        <div class="metric-card"><div class="kpi-val">~8 days</div><div class="kpi-label">Combined creation estimate</div><div class="kpi-target">Before briefing, sourcing, scheduling</div></div>
+      </div>
+      <div>
+        <div class="row-item"><div class="dot dot-red"></div><div><strong style="font-weight:600;color:var(--text-primary);">Audit existing Toy Story content this week.</strong> Every repurposable piece reduces net new creation. This is the fastest way to make 80 feel achievable.</div></div>
+        <div class="row-item"><div class="dot dot-red"></div><div><strong style="font-weight:600;color:var(--text-primary);">Chase May 8 contacts now.</strong> Incoming assets from sample holders are the highest-leverage action this week — they reduce load on Candice directly.</div></div>
+        <div class="row-item"><div class="dot dot-amber"></div><div><strong style="font-weight:600;color:var(--text-primary);">Block creation days explicitly.</strong> Briefing, sourcing, and scheduling will compete for the same calendar. Protect creation time or it gets absorbed.</div></div>
+        <div class="row-item"><div class="dot dot-amber"></div><div><strong style="font-weight:600;color:var(--text-primary);">Confirm Candice's ETA on her 11 Toy Story pieces</strong> — knowing when they land affects how you sequence the rest of the sprint.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TOOLS -->
+  <div class="section">
+    <div class="section-label">Tool Stack</div>
+    <div class="section-title">Platforms &amp; Software</div>
+    <div class="tools-grid">
+      <div class="card">
+        <div class="card-header">Creator sourcing</div>
+        <div class="tag-row">
+          <span class="pill pill-coral">Collabs app</span>
+          <span class="pill pill-coral">#gifted outreach</span>
+          <span class="pill pill-coral">DMs / email</span>
+          <span class="pill pill-teal">TT Marketplace</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">Insight &amp; research</div>
+        <div class="tag-row">
+          <span class="pill pill-gray">Answer the Public</span>
+          <span class="badge-suggested">✦ TikTok Creative Center</span>
+          <span class="badge-suggested">✦ Exploding Topics</span>
+        </div>
+      </div>
+      <!-- Scheduling — confirmed Metricool -->
+      <div class="card">
+        <div class="card-header">Scheduling</div>
+        <div class="tag-row">
+          <span class="pill pill-teal">Metricool</span>
+        </div>
+        <div class="card-sub" style="margin-top:10px;">Confirmed. Supports TikTok + IG. Start on free tier.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- KPIs -->
+  <div class="section">
+    <div class="section-label">KPIs</div>
+    <div class="grid grid-2" style="margin-bottom:14px;">
+      <div>
+        <div class="section-label" style="margin-bottom:10px;">Track 1 — Evergreen</div>
+        <div class="grid grid-2" style="gap:8px;">
+          <div class="metric-card"><div class="kpi-val">50–70</div><div class="kpi-label">Assets by end of May</div><div class="kpi-target">Pool creation target</div></div>
+          <div class="metric-card"><div class="kpi-val">2k+</div><div class="kpi-label">Views in 72hrs</div><div class="kpi-target">Gate to paid ads</div></div>
+          <div class="metric-card"><div class="kpi-val">3–5%</div><div class="kpi-label">Engagement rate</div><div class="kpi-target">IG + TikTok avg</div></div>
+          <div class="metric-card"><div class="kpi-val">25%+</div><div class="kpi-label">Email open rate</div><div class="kpi-target">Per send</div></div>
+          <div class="metric-card"><div class="kpi-val">3:1</div><div class="kpi-label">SMS content:sales</div><div class="kpi-target">Ratio maintained</div></div>
+          <div class="metric-card"><div class="kpi-val">1</div><div class="kpi-label">Scheduling tool live</div><div class="kpi-target">End of May</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:10px;">Track 2 — Toy Story launch</div>
+        <div class="grid grid-2" style="gap:8px;">
+          <div class="metric-card"><div class="kpi-val">80</div><div class="kpi-label">Internal assets banked</div><div class="kpi-target">Candice + marketing</div></div>
+          <div class="metric-card"><div class="kpi-val">15–20</div><div class="kpi-label">External creators</div><div class="kpi-target">Sourced next week</div></div>
+          <div class="metric-card"><div class="kpi-val">2 SKUs</div><div class="kpi-label">Camera models covered</div><div class="kpi-target">Full asset bank each</div></div>
+          <div class="metric-card"><div class="kpi-val">ROAS</div><div class="kpi-label">Primary ads metric</div><div class="kpi-target">Set with budget</div></div>
+          <div class="metric-card"><div class="kpi-val">CTR</div><div class="kpi-label">Creative hook rate</div><div class="kpi-target">Beat category avg</div></div>
+          <div class="metric-card"><div class="kpi-val">#gifted</div><div class="kpi-label">Test wave complete</div><div class="kpi-target">Before launch date</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:8px;">Audience B — no KPIs yet</div>
+      <div class="card"><div class="card-sub">Deferred until product prototypes exist. May activity is product-level only.</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ROADMAP -->
+  <div class="section">
+    <div class="section-label">Roadmap</div>
+    <div class="section-title">Three-month arc</div>
+    <div class="card">
+      <div class="roadmap-row">
+        <div class="roadmap-month">May</div>
+        <div>
+          <div class="phase-bar"><div class="phase phase-purple"></div><div class="phase phase-purple"></div><div class="phase phase-red"></div><div class="phase phase-red"></div><div class="phase phase-red"></div></div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.65;">Track 1: 17 pieces → Meta now · 50–70 evergreen created and posted · 72hr gate live · Track 2: Toy Story 80-piece bank built, 15–20 creators sourced, launch end of month · Aud. B: packaging &amp; IP only</div>
+        </div>
+        <div class="roadmap-month">June</div>
+        <div>
+          <div class="phase-bar"><div class="phase phase-purple"></div><div class="phase phase-purple"></div><div class="phase phase-purple"></div><div class="phase phase-future"></div><div class="phase phase-future"></div></div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.65;">Steady evergreen cadence · Toy Story post-launch optimization · Aud. B: first content if prototypes arrive</div>
+        </div>
+        <div class="roadmap-month">July</div>
+        <div>
+          <div class="phase-bar"><div class="phase phase-purple"></div><div class="phase phase-purple"></div><div class="phase phase-teal"></div><div class="phase phase-teal"></div><div class="phase phase-future"></div></div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.65;">Aud. A ongoing engine · Aud. B: blind box launch, full creator push, paid amplification</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONCLUSION -->
+  <div class="section">
+    <div class="conclusion-box">
+      <div class="conclusion-eyebrow">Content system conclusion</div>
+      <div class="conclusion-heading">What this system actually is</div>
+      <div class="conclusion-item"><div class="conclusion-num">1</div><div>May is a <strong>building and posting month.</strong> The two are not in conflict — you post to test, not to grow. The 72-hour gate turns every organic post into a data point that tells you where to spend.</div></div>
+      <div class="conclusion-item"><div class="conclusion-num">2</div><div>The <strong>17-piece warm-up batch is the right call.</strong> Seeding Meta now means the algorithm has signal before the gate system kicks in. From here, all new evergreen follows the organic-first rule — no more exceptions for this track.</div></div>
+      <div class="conclusion-item"><div class="conclusion-num">3</div><div><strong>The Toy Story real gap is unknown until you audit.</strong> Candice's 11 pieces + incoming May 8 assets + existing repurposable content could make 80 very achievable. Do the audit before assuming how much net new creation is needed.</div></div>
+      <div class="conclusion-item"><div class="conclusion-num">4</div><div>The <strong>two tracks must run in parallel.</strong> The Toy Story sprint cannot absorb Candice's full capacity or the evergreen engine stalls. Protect both tracks with dedicated calendar blocks.</div></div>
+      <div class="conclusion-item"><div class="conclusion-num">5</div><div><strong>Audience B is correctly parked.</strong> No prototypes means no content direction worth committing to. Use May to lock packaging and IP so you can move fast when samples arrive.</div></div>
+      <div class="conclusion-item"><div class="conclusion-num">6</div><div>The shift from event marketing to <strong>always-on pain point content</strong> only works if Track 1 is protected every month — even during launch sprints. May sets that habit. If it gets crowded out now, it will every time.</div></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
